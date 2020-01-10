@@ -1,10 +1,10 @@
 # Declare:
           RateLimiter RateLimiter = new RateLimiter();
 
-# Initialize 1200 calls per 1 minute (1 second = 1000 ms):
+# Initialize 1200 calls per 1 minute:
           RateLimiter.Add("REQUEST_WEIGHT", new RateLimiterType(1200, 60 * 1000));
 
-# Before executing a **limited count** call on your code:
+# Before executing your **limited count** call:
             while (RateLimiter.Wait()) { Thread.Sleep(1000); }
 this will block when the rate counter exceeds 99% of your max allowance within the period
 
